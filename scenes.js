@@ -64,6 +64,12 @@
     const blueLine=new T.Mesh(new T.TorusGeometry(2.95,.025,12,200),new T.MeshBasicMaterial({color:0x4d6bff,toneMapped:false}));blueLine.rotation.x=Math.PI/2;blueLine.position.y=.01;scene.add(blueLine);
     const blueGlow=new T.Mesh(new T.RingGeometry(2.86,3.6,160),new T.MeshBasicMaterial({color:0x2a46d8,transparent:true,opacity:.09,blending:T.AdditiveBlending,depthWrite:false}));blueGlow.rotation.x=-Math.PI/2;blueGlow.position.y=.008;scene.add(blueGlow);
     const bb=new T.PointLight(0x2f4cff,.9,10,1.6);bb.position.set(0,1.2,-4.5);scene.add(bb);
+    // neon show logo floating in the dark behind the set
+    const neon=cv(2048,512,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#5a78ff';x.shadowColor='rgba(70,100,255,1)';x.shadowBlur=40;x.textAlign='center';x.textBaseline='middle';x.font='800 128px "Onest", "Inter", Arial, sans-serif';try{x.letterSpacing='10px'}catch(e){}
+      x.fillText('БИЗНЕС НА САЛФЕТКЕ',w/2,h*.4);x.shadowBlur=70;x.fillText('БИЗНЕС НА САЛФЕТКЕ',w/2,h*.4);x.shadowBlur=40;x.fillRect(150,h*.66,w-300,34);x.fillRect(150,h*.66+48,w-300,4)});
+    const neonMat=new T.MeshBasicMaterial({map:neon,transparent:true,toneMapped:false,color:new T.Color(.36,.36,.36),depthWrite:false});
+    const nl=new T.Mesh(new T.PlaneGeometry(6.4,1.6),neonMat);nl.position.set(0,2.05,-6.4);scene.add(nl);
+    const nGlow=new T.PointLight(0x3550ff,.3,5,1.8);nGlow.position.set(0,2,-5.9);scene.add(nGlow);
     const ringMat=new T.MeshBasicMaterial({color:0xfff0dc});
     const rg=new T.Mesh(new T.TorusGeometry(2.1,.045,16,160),ringMat);rg.rotation.x=Math.PI/2;rg.position.y=3.5;scene.add(rg);
     const glowMat=new T.MeshBasicMaterial({color:0xffc98a,transparent:true,opacity:.2,blending:T.AdditiveBlending,depthWrite:false});
